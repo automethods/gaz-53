@@ -1,0 +1,1532 @@
+{
+  "schema": "automethods.gaz53-service-bay/1",
+  "units": "m",
+  "axes": {
+    "x": "vehicle-right",
+    "y": "up",
+    "z": "vehicle-rear"
+  },
+  "station": "front-right",
+  "vehicleUrl": "models/chassis.glb",
+  "environmentUrl": "models/service-bay.glb",
+  "wheelEndUrl": "models/service-wheel-end.glb",
+  "vehicleHidden": [
+    "wheel-front-right",
+    "front-hubs",
+    "front-hub-bearing",
+    "front-axle"
+  ],
+  "vehicleHideOwnSurfaces": [
+    "cardan",
+    "cardan-joint"
+  ],
+  "views": {
+    "overview": {
+      "position": [
+        8.14,
+        4.75,
+        -5.82
+      ],
+      "target": [
+        1.03,
+        -0.34,
+        3.0
+      ],
+      "fov": 43
+    },
+    "wheel": {
+      "position": [
+        3.34,
+        0.57,
+        -0.14
+      ],
+      "target": [
+        1.09,
+        -0.288,
+        0.61
+      ],
+      "fov": 37
+    },
+    "hub": {
+      "position": [
+        2.2,
+        0.134,
+        0.5
+      ],
+      "target": [
+        0.956,
+        -0.226,
+        0.827
+      ],
+      "fov": 26
+    },
+    "pit": {
+      "position": [
+        -0.377,
+        -1.72,
+        2.04
+      ],
+      "target": [
+        0.04,
+        -0.173,
+        2.894621
+      ],
+      "fov": 62
+    },
+    "entrance": {
+      "position": [
+        1.5,
+        0.46,
+        8.74
+      ],
+      "target": [
+        0,
+        -1.32,
+        7.3
+      ],
+      "fov": 60
+    },
+    "bench": {
+      "position": [
+        2.32,
+        0.94,
+        1.42
+      ],
+      "target": [
+        4.07,
+        0.19,
+        2.46
+      ],
+      "fov": 40
+    }
+  },
+  "preview": "models/service-bay.webp",
+  "visualNotes": {
+    "tools": "Схематичні ключі з розмірами робочих профілів за атласом.",
+    "equipment": "Навчальне обладнання без декларування вантажопідйомності."
+  },
+  "previews": {
+    "overview": "models/service-bay.webp",
+    "pit": "models/service-pit.webp",
+    "entrance": "models/service-entrance.webp",
+    "bench": "models/service-bench.webp",
+    "wheel": "models/service-wheel.webp",
+    "hub": "models/service-hub-engaged.webp"
+  },
+  "pit": {
+    "min": [
+      -0.6,
+      -2.555,
+      -1.32
+    ],
+    "max": [
+      0.6,
+      -0.851,
+      8.32
+    ],
+    "entry": [
+      0,
+      -0.851,
+      8.48
+    ]
+  },
+  "floorY": -0.851,
+  "support": {
+    "vehiclePivot": [
+      0,
+      -0.37,
+      4.526
+    ],
+    "vehiclePitchRadians": 0.02,
+    "frontLiftM": 0.07397856731532504,
+    "contactPoints": [
+      [
+        -0.505,
+        -0.30361494350939167,
+        0.8038812447071622
+      ],
+      [
+        0.505,
+        -0.30361494350939167,
+        0.8038812447071622
+      ]
+    ],
+    "jackContactPoint": [
+      0.0,
+      -0.3068626759771466,
+      0.7945163904533583
+    ],
+    "initiallyParked": [
+      "front-support",
+      "front-jack",
+      "chock"
+    ],
+    "note": "Навчальне переміщення в просторі, без розрахунку навантаження."
+  },
+  "parts": [
+    {
+      "id": "service-wheel",
+      "label": "Праве переднє колесо",
+      "position": [
+        0.815,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.925,
+        -0.05,
+        0.83
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.875,
+        -0.0675,
+        -1.186
+      ],
+      "path": [
+        [
+          0.815,
+          -0.2875,
+          0.826
+        ],
+        [
+          1.33,
+          -0.2875,
+          0.826
+        ],
+        [
+          1.69,
+          -0.355,
+          -0.36
+        ]
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_WheelCasing",
+          "body": "RCBody_Tire",
+          "partNo": "53-3106010"
+        },
+        {
+          "occurrence": "RCPos_WheelMetal",
+          "body": "RCBody_Rim",
+          "partNo": "53-3101015"
+        },
+        {
+          "occurrence": "RCPos_WheelMetal",
+          "body": "RCBody_Disc",
+          "partNo": "53-3101015"
+        },
+        {
+          "occurrence": "RCPos_WheelRetainer",
+          "body": "RCBody_Ring",
+          "partNo": "53-3101027"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.703,
+          -0.768462,
+          0.345038
+        ],
+        "max": [
+          0.955,
+          0.193462,
+          1.307
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-1",
+      "label": "Гайка колеса 1",
+      "position": [
+        0.962,
+        -0.17637499999999998,
+        0.826
+      ],
+      "hotspot": [
+        0.976,
+        -0.17637499999999998,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.17637499999999998,
+        0.826
+      ],
+      "tray": [
+        3.743,
+        0.14300000000000002,
+        2.7569999999999997
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight1WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.198314,
+          0.807
+        ],
+        "max": [
+          0.973,
+          -0.154436,
+          0.845
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-2",
+      "label": "Гайка колеса 2",
+      "position": [
+        0.962,
+        -0.23193749999999996,
+        0.7297629270044542
+      ],
+      "hotspot": [
+        0.976,
+        -0.23193749999999996,
+        0.7297629270044542
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.23193749999999996,
+        0.7297629270044542
+      ],
+      "tray": [
+        3.743,
+        0.14300000000000002,
+        2.82
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight2WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.253877,
+          0.710763
+        ],
+        "max": [
+          0.973,
+          -0.209998,
+          0.748763
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-3",
+      "label": "Гайка колеса 3",
+      "position": [
+        0.962,
+        -0.34306249999999994,
+        0.7297629270044542
+      ],
+      "hotspot": [
+        0.976,
+        -0.34306249999999994,
+        0.7297629270044542
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.34306249999999994,
+        0.7297629270044542
+      ],
+      "tray": [
+        3.743,
+        0.14300000000000002,
+        2.883
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight3WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.365002,
+          0.710763
+        ],
+        "max": [
+          0.973,
+          -0.321123,
+          0.748763
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-4",
+      "label": "Гайка колеса 4",
+      "position": [
+        0.962,
+        -0.398625,
+        0.826
+      ],
+      "hotspot": [
+        0.976,
+        -0.398625,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.398625,
+        0.826
+      ],
+      "tray": [
+        3.8179999999999996,
+        0.14300000000000002,
+        2.7569999999999997
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight4WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.420564,
+          0.807
+        ],
+        "max": [
+          0.973,
+          -0.376686,
+          0.845
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-5",
+      "label": "Гайка колеса 5",
+      "position": [
+        0.962,
+        -0.34306250000000005,
+        0.9222370729955457
+      ],
+      "hotspot": [
+        0.976,
+        -0.34306250000000005,
+        0.9222370729955457
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.34306250000000005,
+        0.9222370729955457
+      ],
+      "tray": [
+        3.8179999999999996,
+        0.14300000000000002,
+        2.82
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight5WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.365002,
+          0.903237
+        ],
+        "max": [
+          0.973,
+          -0.321123,
+          0.941237
+        ]
+      }
+    },
+    {
+      "id": "wheel-nut-6",
+      "label": "Гайка колеса 6",
+      "position": [
+        0.962,
+        -0.23193749999999996,
+        0.9222370729955457
+      ],
+      "hotspot": [
+        0.976,
+        -0.23193749999999996,
+        0.9222370729955457
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.045,
+        0,
+        0
+      ],
+      "tool": "wheel-nut-wrench",
+      "drive": "hex",
+      "acrossFlatsM": 0.038,
+      "threadHand": "right",
+      "engagement": [
+        0.96,
+        -0.23193749999999996,
+        0.9222370729955457
+      ],
+      "tray": [
+        3.8179999999999996,
+        0.14300000000000002,
+        2.883
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_FrontRight6WheelNut",
+          "body": "RCBody_FrontNutR",
+          "partNo": "250712-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.951,
+          -0.253877,
+          0.903237
+        ],
+        "max": [
+          0.973,
+          -0.209998,
+          0.941237
+        ]
+      }
+    },
+    {
+      "id": "hub-drum",
+      "label": "Маточина з гальмівним барабаном",
+      "position": [
+        0.8615,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.8615,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.21,
+        0,
+        0
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelRetFrontSealR",
+          "body": "Body_WheelRetFrontSeal",
+          "partNo": "51-3103035-Б2"
+        },
+        {
+          "occurrence": "RCPos_FrontRight1Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRight2Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRight3Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRight4Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRight5Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRight6Stud",
+          "body": "RCBody_StudR",
+          "partNo": "51-3103008-В1"
+        },
+        {
+          "occurrence": "RCPos_FrontRightDrum",
+          "body": "RCBody_FrontDrum",
+          "partNo": "51-3501070-Б3"
+        },
+        {
+          "occurrence": "RCPos_FrontRightHub",
+          "body": "RCBody_FrontHub",
+          "partNo": "53-3103012"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.777,
+          -0.495426,
+          0.618295
+        ],
+        "max": [
+          0.982,
+          -0.079574,
+          1.034
+        ]
+      }
+    },
+    {
+      "id": "hub-cap",
+      "label": "Різьбовий ковпак маточини",
+      "position": [
+        0.97,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.97,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.079,
+        0,
+        0
+      ],
+      "engagement": [
+        0.976,
+        -0.2875,
+        0.826
+      ],
+      "tool": "hub-cap-tool",
+      "cadOccurrences": [
+        {
+          "occurrence": "RCPos_RightBearingCap",
+          "body": "RCBody_FrontCap",
+          "partNo": "51-3103065-Б"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.948,
+          -0.3275,
+          0.786
+        ],
+        "max": [
+          0.992,
+          -0.2475,
+          0.866
+        ]
+      }
+    },
+    {
+      "id": "hub-cotter",
+      "label": "Шплінт гайки цапфи",
+      "position": [
+        0.9545,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.9545,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "removeOffset": [
+        0,
+        0,
+        -0.075
+      ],
+      "engagement": [
+        0.9545,
+        -0.2875,
+        0.803
+      ],
+      "tool": "cotter-pliers",
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelRetFrontCotterR",
+          "body": "Body_WheelRetFrontCotter",
+          "partNo": "258070-П"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.9536,
+          -0.2934,
+          0.797251
+        ],
+        "max": [
+          0.9554,
+          -0.2816,
+          0.854
+        ]
+      }
+    },
+    {
+      "id": "hub-adjuster",
+      "label": "Корончаста гайка маточини",
+      "position": [
+        0.946,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.946,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.059,
+        0,
+        0
+      ],
+      "engagement": [
+        0.936,
+        -0.2875,
+        0.826
+      ],
+      "tool": "hub-nut-socket",
+      "drive": "hex",
+      "acrossFlatsM": 0.036,
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelRetFrontNutR",
+          "body": "Body_WheelRetFrontNut",
+          "partNo": "292961-П8"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.935,
+          -0.308285,
+          0.808
+        ],
+        "max": [
+          0.957,
+          -0.266715,
+          0.844
+        ]
+      }
+    },
+    {
+      "id": "hub-washer",
+      "label": "Стопорна шайба з виступом",
+      "position": [
+        0.933,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.933,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.13,
+        0,
+        0
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelRetFrontWasherR",
+          "body": "Body_WheelRetFrontWasher",
+          "partNo": "51-3103030-Б"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.931,
+          -0.3175,
+          0.796
+        ],
+        "max": [
+          0.935,
+          -0.2575,
+          0.856
+        ]
+      }
+    },
+    {
+      "id": "hub-bearing-outer",
+      "label": "Зовнішній конічний підшипник",
+      "position": [
+        0.9165,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.9165,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.17,
+        0,
+        0
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelBearingFrontOuterR",
+          "body": "Body_WheelBearingFrontOuter",
+          "partNo": "7606КУ"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.902,
+          -0.3235,
+          0.79
+        ],
+        "max": [
+          0.931,
+          -0.2515,
+          0.862
+        ]
+      }
+    },
+    {
+      "id": "hub-bearing-inner",
+      "label": "Внутрішній конічний підшипник",
+      "position": [
+        0.83175,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.83175,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "removeOffset": [
+        0.24,
+        0,
+        0
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_WheelBearingFrontInnerR",
+          "body": "Body_WheelBearingFrontInner",
+          "partNo": "7609КУ"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.8125,
+          -0.3375,
+          0.776
+        ],
+        "max": [
+          0.851,
+          -0.2375,
+          0.876
+        ]
+      }
+    },
+    {
+      "id": "hub-spindle",
+      "label": "Цапфа поворотного кулака",
+      "position": [
+        0.904,
+        -0.2875,
+        0.826
+      ],
+      "hotspot": [
+        0.904,
+        -0.2875,
+        0.826
+      ],
+      "source": "mycad-r20-wheel",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "cadOccurrences": [
+        {
+          "occurrence": "Mounted_KnuckleR",
+          "body": "Body_KnuckleR",
+          "partNo": "53А-3001012"
+        },
+        {
+          "occurrence": "Mounted_WheelRetFrontSleeveR",
+          "body": "Body_WheelRetFrontSleeve",
+          "partNo": "51-3001044-А"
+        }
+      ],
+      "bounds": {
+        "min": [
+          0.705447,
+          -0.3635,
+          0.75
+        ],
+        "max": [
+          0.965,
+          -0.2115,
+          0.902
+        ]
+      }
+    },
+    {
+      "id": "pit-support",
+      "label": "Проміжна опора карданної передачі",
+      "position": [
+        0.04,
+        -0.159116,
+        2.735
+      ],
+      "hotspot": [
+        0.04,
+        -0.159116,
+        2.735
+      ],
+      "source": "mycad-r20-driveline",
+      "cadOccurrences": [
+        {
+          "occurrence": "PowerOcc_SupportCushion",
+          "body": "PowerBody_Support",
+          "partNo": "53-2202085"
+        },
+        {
+          "occurrence": "PowerOcc_CarrierLoop",
+          "body": "PowerBody_CarrierLoop",
+          "partNo": "53-2202082"
+        },
+        {
+          "occurrence": "PowerOcc_CarrierCap",
+          "body": "PowerBody_CarrierCap",
+          "partNo": "53-2202086"
+        },
+        {
+          "occurrence": "PowerOcc_CarrierBearing",
+          "body": "PowerBody_CarrierBearing",
+          "partNo": "№ 114 · ГОСТ 8338-57"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.084,
+          -0.243731,
+          2.711326
+        ],
+        "max": [
+          0.164,
+          -0.074682,
+          2.76113
+        ]
+      }
+    },
+    {
+      "id": "cardan-joint-front",
+      "label": "Передній карданний шарнір",
+      "position": [
+        0.04,
+        -0.06591,
+        1.66341
+      ],
+      "hotspot": [
+        0.04,
+        -0.06591,
+        1.66341
+      ],
+      "source": "mycad-r20-driveline",
+      "cadOccurrences": [
+        {
+          "occurrence": "PowerOcc_JointCross0",
+          "body": "PowerBody_Spider",
+          "partNo": "53А-2201026"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.005,
+          -0.111863,
+          1.64656
+        ],
+        "max": [
+          0.085,
+          -0.019948,
+          1.680261
+        ]
+      }
+    },
+    {
+      "id": "cardan-joint",
+      "label": "Проміжний карданний шарнір",
+      "position": [
+        0.04,
+        -0.173,
+        2.894621
+      ],
+      "hotspot": [
+        0.04,
+        -0.173,
+        2.894621
+      ],
+      "source": "mycad-r20-driveline",
+      "cadOccurrences": [
+        {
+          "occurrence": "PowerOcc_JointCross1",
+          "body": "PowerBody_Spider",
+          "partNo": "53А-2201026"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.005,
+          -0.218957,
+          2.877771
+        ],
+        "max": [
+          0.085,
+          -0.127043,
+          2.911472
+        ]
+      }
+    },
+    {
+      "id": "cardan-joint-rear",
+      "label": "Задній карданний шарнір",
+      "position": [
+        0.035,
+        -0.36934,
+        4.17464
+      ],
+      "hotspot": [
+        0.035,
+        -0.36934,
+        4.17464
+      ],
+      "source": "mycad-r20-driveline",
+      "cadOccurrences": [
+        {
+          "occurrence": "PowerOcc_JointCross2",
+          "body": "PowerBody_Spider",
+          "partNo": "53А-2201026"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.01005,
+          -0.415789,
+          4.154969
+        ],
+        "max": [
+          0.08005,
+          -0.322888,
+          4.194314
+        ]
+      }
+    },
+    {
+      "id": "cardan-front",
+      "label": "Проміжний карданний вал",
+      "position": [
+        0.04,
+        -0.11,
+        2.22
+      ],
+      "hotspot": [
+        0.04,
+        -0.11,
+        2.22
+      ],
+      "source": "mycad-r20-driveline"
+    },
+    {
+      "id": "cardan-rear",
+      "label": "Задній карданний вал",
+      "position": [
+        0.038,
+        -0.27,
+        3.52
+      ],
+      "hotspot": [
+        0.038,
+        -0.27,
+        3.52
+      ],
+      "source": "mycad-r20-driveline"
+    },
+    {
+      "id": "bench",
+      "label": "Верстак з лещатами",
+      "position": [
+        3.85,
+        0.105,
+        2.46
+      ],
+      "hotspot": [
+        3.85,
+        0.105,
+        2.46
+      ],
+      "source": "service-lab"
+    },
+    {
+      "id": "tool-rack",
+      "label": "Тримач інструментів",
+      "position": [
+        4.23,
+        0.392,
+        2.37
+      ],
+      "hotspot": [
+        4.23,
+        0.392,
+        2.37
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "wheel-tray",
+      "label": "Опора для знятого колеса",
+      "position": [
+        1.69,
+        -0.833,
+        -0.36
+      ],
+      "hotspot": [
+        1.69,
+        -0.833,
+        -0.36
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "parts-tray",
+      "label": "Лоток кріплення та деталей",
+      "position": [
+        3.78,
+        0.115,
+        2.82
+      ],
+      "hotspot": [
+        3.78,
+        0.115,
+        2.82
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "chock",
+      "label": "Противідкотні упори",
+      "position": [
+        1.02,
+        -0.8109999999999999,
+        5.19
+      ],
+      "hotspot": [
+        1.02,
+        -0.8109999999999999,
+        5.19
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "front-support",
+      "label": "Опори під передньою віссю",
+      "position": [
+        0.505,
+        -0.30361494350939167,
+        0.8038812447071622
+      ],
+      "hotspot": [
+        0.505,
+        -0.30361494350939167,
+        0.8038812447071622
+      ],
+      "source": "schematic",
+      "contactPoints": [
+        [
+          -0.505,
+          -0.30361494350939167,
+          0.8038812447071622
+        ],
+        [
+          0.505,
+          -0.30361494350939167,
+          0.8038812447071622
+        ]
+      ]
+    },
+    {
+      "id": "front-jack",
+      "label": "Підкатний домкрат вантажного класу",
+      "position": [
+        0.0,
+        -0.3068626759771466,
+        0.7945163904533583
+      ],
+      "hotspot": [
+        0.0,
+        -0.3068626759771466,
+        0.7945163904533583
+      ],
+      "source": "schematic",
+      "contactPoint": [
+        0.0,
+        -0.3068626759771466,
+        0.7945163904533583
+      ]
+    },
+    {
+      "id": "pit",
+      "label": "Оглядова канава",
+      "position": [
+        0,
+        -0.846,
+        5.78
+      ],
+      "hotspot": [
+        0,
+        -0.846,
+        5.78
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "pit-stairs",
+      "label": "Сходи до оглядової канави",
+      "position": [
+        0,
+        -0.848,
+        7.99
+      ],
+      "hotspot": [
+        0,
+        -0.848,
+        7.99
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "pit-entry",
+      "label": "Вхід до оглядової канави",
+      "position": [
+        0,
+        -0.848,
+        8.48
+      ],
+      "hotspot": [
+        0,
+        -0.848,
+        8.48
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "wheel-nut-wrench",
+      "label": "Балонний вороток із головкою 38 мм",
+      "position": [
+        4.27,
+        0.322,
+        1.99
+      ],
+      "hotspot": [
+        4.27,
+        0.322,
+        1.99
+      ],
+      "source": "schematic",
+      "mouthAxis": [
+        -1,
+        0,
+        0
+      ],
+      "acrossFlatsM": 0.038
+    },
+    {
+      "id": "hub-nut-socket",
+      "label": "Глибока головка гайки маточини",
+      "position": [
+        4.27,
+        0.322,
+        2.44
+      ],
+      "hotspot": [
+        4.27,
+        0.322,
+        2.44
+      ],
+      "source": "schematic",
+      "mouthAxis": [
+        -1,
+        0,
+        0
+      ],
+      "acrossFlatsM": 0.036
+    },
+    {
+      "id": "hub-cap-tool",
+      "label": "Ремінний ключ ковпака",
+      "position": [
+        4.27,
+        0.322,
+        2.79
+      ],
+      "hotspot": [
+        4.27,
+        0.322,
+        2.79
+      ],
+      "source": "schematic",
+      "mouthAxis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cotter-pliers",
+      "label": "Кліщі для шплінта",
+      "position": [
+        4.24,
+        0.315,
+        3.06
+      ],
+      "hotspot": [
+        4.24,
+        0.315,
+        3.06
+      ],
+      "source": "schematic"
+    }
+  ],
+  "wheelNuts": [
+    "wheel-nut-1",
+    "wheel-nut-2",
+    "wheel-nut-3",
+    "wheel-nut-4",
+    "wheel-nut-5",
+    "wheel-nut-6"
+  ],
+  "sources": {
+    "assembly": {
+      "path": "GAZ-53A.myasm",
+      "manifestSha256": "21420d62db60a8d6b87f2d4fba50061dd74892db4a359ed8fdebf2b83dd368a0",
+      "archiveSha256": "2eedf399eec3b3799ed5d8bf988fa21be8355446c4260bfaa5b51528b773d544",
+      "revision": "20"
+    },
+    "bench": {
+      "path": "Service/public/models/workshop-props.glb",
+      "node": "WorkshopBench",
+      "sha256": "65f663e9079598153029652ab2f8542f34cc7d035635affea13c155686fa8f37",
+      "meshPayloadBytes": 730094
+    },
+    "vehicle": {
+      "path": "Service/GAZ-53/public/models/chassis.glb",
+      "sha256": "67618ccdb1c1543722a4acd2baf662a7915048f633da4bf5a6cbc2064726fbb4"
+    }
+  },
+  "payloads": {
+    "wheelEnd": {
+      "bytes": 763280,
+      "gzipBytes": 509470,
+      "sha256": "c362c1222cb981f436bed559f795937cc8f59436c61b4f30c6057123873ba25c",
+      "triangles": 78986,
+      "primitives": 27,
+      "occurrences": {
+        "front-axle-fixed": 7,
+        "hub-spindle": 2,
+        "front-left-end": 22,
+        "hub-bearing-inner": 1,
+        "hub-bearing-outer": 1,
+        "hub-washer": 1,
+        "hub-adjuster": 1,
+        "hub-cotter": 1,
+        "hub-drum": 9,
+        "service-wheel": 4,
+        "wheel-nut-1": 1,
+        "wheel-nut-2": 1,
+        "wheel-nut-3": 1,
+        "wheel-nut-4": 1,
+        "wheel-nut-5": 1,
+        "wheel-nut-6": 1,
+        "hub-cap": 1,
+        "cardan-joint-front": 1,
+        "cardan-joint": 1,
+        "cardan-joint-rear": 1,
+        "cardan-flanges-fixed": 2,
+        "pit-support": 4
+      }
+    },
+    "environment": {
+      "bytes": 1026628,
+      "gzipBytes": 200935,
+      "sha256": "e537fc14de2695446af723ef6009b56c1cf7eefa7b55a55889266a70d1f91ae0",
+      "triangles": 55404,
+      "primitives": 65
+    }
+  },
+  "previewAssets": {
+    "service-bay": {
+      "url": "models/service-bay.webp",
+      "label": "Автомобіль над оглядовою канавою",
+      "bytes": 70536
+    },
+    "service-entrance": {
+      "url": "models/service-entrance.webp",
+      "label": "Сходи до оглядової канави",
+      "bytes": 52364
+    },
+    "service-pit": {
+      "url": "models/service-pit.webp",
+      "label": "Карданна передача з оглядової канави",
+      "bytes": 48896
+    },
+    "service-bench": {
+      "url": "models/service-bench.webp",
+      "label": "Верстак і робочі інструменти",
+      "bytes": 60028
+    },
+    "service-nut-engaged": {
+      "url": "models/service-nut-engaged.webp",
+      "label": "Головка 38 мм на гайці колеса",
+      "bytes": 49174
+    },
+    "service-wheel": {
+      "url": "models/service-wheel.webp",
+      "label": "Зняте переднє колесо та відкрита маточина",
+      "bytes": 53462
+    },
+    "service-hub-engaged": {
+      "url": "models/service-hub-engaged.webp",
+      "label": "Окрема головка на корончастій гайці маточини",
+      "bytes": 40522
+    }
+  }
+}

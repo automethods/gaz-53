@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "lessons": {
+    "engine-cycle": {
+      "identify-v8": { "actions": [
+        {"type": "select", "marker": "Знайдіть поршень циліндра № 1", "targets": ["piston-1"], "entry": {"model": "chassis", "target": "engine", "marker": "Відкрити розріз двигуна ЗМЗ-53"}, "result": "Циліндр № 1 відкрито в розрізі."},
+        {"type": "trace", "marker": "Простежте поршень → шатун → вал", "targets": ["piston-1", "rod-1", "crankshaft"], "result": "Шатун передає зусилля на кривошип колінчастого вала."},
+        {"type": "select", "marker": "Знайдіть циліндр № 5 у другому ряду", "targets": ["piston-5"], "result": "Вісім циліндрів ЗМЗ-53 розташовано у два ряди."}
+      ] },
+      "intake": { "actions": [
+        {"type": "rotate", "marker": "Поверніть вал до середини впуску · 90°", "targets": ["crankshaft"], "angle": 90, "angleFrom": 0},
+        {"type": "trace", "marker": "Знайдіть відкритий впускний клапан і напрям потоку", "targets": ["intake-valve", "intake-flow"], "result": "Поршень іде вниз, суміш надходить через впускний клапан."}
+      ] },
+      "compression": { "actions": [
+        {"type": "rotate", "marker": "Поверніть вал до середини стискання · 270°", "targets": ["crankshaft"], "angle": 270, "angleFrom": 180},
+        {"type": "trace", "marker": "Перевірте, що обидва клапани закриті", "targets": ["intake-valve", "exhaust-valve"], "result": "Об’єм над поршнем зменшується під час руху до ВМТ."}
+      ] },
+      "ignition": { "actions": [
+        {"type": "rotate", "marker": "Доведіть поршень до ВМТ стискання · 360°", "targets": ["crankshaft"], "angle": 360, "angleFrom": 270},
+        {"type": "select", "marker": "Знайдіть іскру між електродами", "targets": ["spark"], "result": "Іскра візуалізована у ВМТ. Робоче випередження залежить від режиму двигуна."}
+      ] },
+      "expansion": { "actions": [
+        {"type": "rotate", "marker": "Відведіть поршень від ВМТ на початку робочого ходу · 400°", "targets": ["crankshaft"], "angle": 400, "angleFrom": 360},
+        {"type": "trace", "marker": "Простежте зусилля від поршня до колінвала", "targets": ["piston-1", "rod-1", "crankshaft"], "result": "Гази штовхають поршень і передають крутний момент через шатун."}
+      ] },
+      "exhaust": { "actions": [
+        {"type": "rotate", "marker": "Поверніть вал до середини випуску · 630°", "targets": ["crankshaft"], "angle": 630, "angleFrom": 540},
+        {"type": "trace", "marker": "Простежте відкритий клапан та вихід газів", "targets": ["exhaust-valve", "exhaust-flow"], "result": "Поршень піднімається і витісняє гази у випускний тракт."}
+      ] },
+      "timing": { "actions": [
+        {"type": "rotate", "marker": "Поверніть вал до ВМТ між випуском і впуском · 720°", "targets": ["crankshaft"], "angle": 720, "angleFrom": 630},
+        {"type": "measure", "marker": "Зіставте обидва клапани з довідниковими фазами", "targets": ["intake-valve", "exhaust-valve"], "readout": {"label": "Довідникові фази", "rows": [{"label": "Впуск відкривається до ВМТ", "value": "24°"}, {"label": "Впуск закривається після НМТ", "value": "64°"}, {"label": "Випуск відкривається до НМТ", "value": "50°"}, {"label": "Випуск закривається після ВМТ", "value": "22°"}]}, "result": "Сцена ілюструє такти, а довідникові фази наведено за контрольного зазору 0,35 мм."},
+        {"type": "choose", "marker": "Скільки градусів становить перекриття?", "targets": [], "options": [{"label": "24°", "value": 0}, {"label": "46°", "value": 1}, {"label": "86°", "value": 2}], "answer": 1, "result": "24° до ВМТ + 22° після ВМТ = 46°."}
+      ] },
+      "firing-order": { "actions": [
+        {"type": "rotate", "marker": "Зробіть два оберти колінчастого вала · 720°", "targets": ["crankshaft"], "angle": 720, "angleFrom": 0},
+        {"type": "trace", "marker": "Виберіть циліндри в порядку роботи 1–5–4–2–6–3–7–8", "targets": ["piston-1", "piston-5", "piston-4", "piston-2", "piston-6", "piston-3", "piston-7", "piston-8"], "result": "За два оберти вісім робочих ходів ідуть із кроком 90°."}
+      ] }
+    },
+    "clutch": {
+      "locate": { "actions": [
+        {"type": "trace", "marker": "Знайдіть зчеплення та ведений диск за двигуном", "targets": ["clutch", "clutch-disc"], "view": "underside", "result": "Ведений диск з’єднаний шліцами з первинним валом коробки."}
+      ] },
+      "engaged": { "actions": [
+        {"type": "operate", "marker": "Відпустіть педаль зчеплення", "targets": ["clutch-pedal"], "effect": "clutch-engage"},
+        {"type": "trace", "marker": "Простежте шлях моменту до коробки", "targets": ["engine", "clutch-disc", "gearbox"], "result": "Диск притиснуто до маховика. Момент передається на первинний вал."}
+      ] },
+      "disengaged": { "actions": [
+        {"type": "operate", "marker": "Натисніть педаль зчеплення", "targets": ["clutch-pedal"], "effect": "clutch-release", "result": "Ведений диск роз’єднано з маховиком."},
+        {"type": "select", "marker": "Вкажіть, де переривається передавання моменту", "targets": ["clutch-disc"], "result": "Вхід коробки роз’єднано з двигуном."}
+      ] },
+      "slip": { "actions": [
+        {"type": "operate", "marker": "Повільно відпустіть педаль до точки рушання", "targets": ["clutch-pedal"], "effect": "clutch-slip", "result": "Ведучі й ведені частини поступово вирівнюють частоти."},
+        {"type": "choose", "marker": "Чому від тривалого проковзування нагріваються накладки?", "targets": ["clutch-disc"], "options": [{"label": "Тертя перетворює механічну роботу на тепло", "value": 0}, {"label": "Вторинний вал зупиняється на нейтралі", "value": 1}], "answer": 0}
+      ] }
+    },
+    "gearbox": {
+      "neutral": { "actions": [
+        {"type": "shift", "marker": "Установіть нейтраль", "targets": ["selector"], "value": "N", "effect": "gear-select", "entry": {"model": "chassis", "target": "gearbox", "marker": "Відкрити 3D-розріз коробки передач"}},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Вторинний вал не пов’язаний з передачею."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "countershaft"], "result": "Вторинний вал не пов’язаний з передачею."}
+      ] },
+      "first": { "actions": [
+        {"type": "shift", "marker": "Установіть I передачу", "targets": ["selector"], "value": "1", "effect": "gear-select"},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Передавальне число 6,55."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "countershaft", "gear-train", "output-shaft"], "result": "Передавальне число 6,55."}
+      ] },
+      "second": { "actions": [
+        {"type": "shift", "marker": "Установіть II передачу", "targets": ["selector"], "value": "2", "effect": "gear-select"},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Передавальне число 3,09."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "countershaft", "gear-train", "output-shaft"], "result": "Передавальне число 3,09."}
+      ] },
+      "third": { "actions": [
+        {"type": "shift", "marker": "Установіть III передачу", "targets": ["selector"], "value": "3", "effect": "gear-select"},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Муфта з’єднує зачеплену шестірню з вторинним валом."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "selector", "output-shaft"], "result": "Муфта з’єднує зачеплену шестірню з вторинним валом."}
+      ] },
+      "fourth": { "actions": [
+        {"type": "shift", "marker": "Установіть IV передачу", "targets": ["selector"], "value": "4", "effect": "gear-select"},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Це пряма передача, i = 1,00."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "output-shaft"], "result": "Це пряма передача, i = 1,00."}
+      ] },
+      "reverse": { "actions": [
+        {"type": "shift", "marker": "Установіть задній хід", "targets": ["selector"], "value": "R", "effect": "gear-select"},
+        {"type": "operate", "marker": "Прокрутіть первинний вал", "targets": ["input-shaft"], "effect": "gear-drive", "result": "Вторинний вал обертається у протилежний бік."},
+        {"type": "trace", "marker": "Простежте обертання від первинного вала", "targets": ["input-shaft", "countershaft", "gear-train", "output-shaft"], "result": "Вторинний вал обертається у протилежний бік."}
+      ] }
+    },
+    "driveline": {
+      "shaft-path": { "actions": [
+        {"type": "trace", "marker": "Проведіть момент від коробки через два вали до моста", "targets": ["gearbox", "cardan-front", "cardan-joint", "cardan-rear", "rear-axle"], "view": "underside", "result": "Проміжна опора розташована біля середнього шарніра."},
+        {"type": "route", "marker": "Перевірте положення карданних шарнірів", "targets": ["cardan-joint"], "route": {"station": "underbody-pit", "stage": "inspect-joints", "title": "Оглянути три шарніри в канаві"}}
+      ] },
+      "travel": { "actions": [
+        {"type": "operate", "marker": "Підніміть задній міст у межах умовного ходу", "targets": ["rear-axle"], "effect": "cardan-articulation", "view": "underside"},
+        {"type": "trace", "marker": "Знайдіть шарнір і ковзне з’єднання", "targets": ["cardan-joint", "cardan-rear"], "result": "Шарнір допускає зміну кута, шліци компенсують зміну довжини."}
+      ] },
+      "final-drive": { "actions": [
+        {"type": "operate", "marker": "Прокрутіть задній карданний вал", "targets": ["cardan-rear"], "effect": "drive-final", "view": "underside"},
+        {"type": "trace", "marker": "Простежте шлях від диференціала до маточин", "targets": ["differential", "rear-hubs", "rear-wheels"], "result": "Передавальне число головної передачі 6,83."}
+      ] },
+      "differential": { "actions": [
+        {"type": "operate", "marker": "Задайте правий поворот", "targets": ["differential"], "effect": "drive-right-turn"},
+        {"type": "choose", "marker": "Який бік проходить довший шлях?", "targets": ["rear-wheels"], "options": [{"label": "Праві задні колеса", "value": 0}, {"label": "Ліві задні колеса", "value": 1}], "answer": 1, "result": "У правому повороті зовнішні ліві колеса обертаються швидше."}
+      ] }
+    },
+    "suspension": {
+      "front": { "actions": [
+        {"type": "trace", "marker": "Покажіть шлях навантаження від рами до колеса", "targets": ["frame", "front-springs", "front-axle", "front-wheels"], "view": "side"},
+        {"type": "operate", "marker": "Підніміть передню балку як на нерівності", "targets": ["front-axle"], "effect": "suspension-front", "result": "Обидві маточини переміщуються разом із залежною балкою."}
+      ] },
+      "rear": { "actions": [
+        {"type": "trace", "marker": "Знайдіть основну ресору й додаткову над нею", "targets": ["rear-springs", "helper-spring"], "view": "side"},
+        {"type": "operate", "marker": "Додайте умовне навантаження на платформу", "targets": ["cargo-bed"], "effect": "suspension-rear", "result": "Підресорник входить у роботу, коли його кінці наближаються до упорів."}
+      ] },
+      "damper": { "actions": [
+        {"type": "operate", "marker": "Відтворіть одиничний поштовх передньої балки", "targets": ["front-axle"], "effect": "suspension-damper", "view": "side"},
+        {"type": "select", "marker": "Знайдіть амортизатор між рамою і балкою", "targets": ["front-damper"], "result": "Амортизатор зменшує амплітуду наступних коливань."}
+      ] }
+    },
+    "hubs": {
+      "front": { "actions": [
+        {"type": "operate", "marker": "Відсуньте праве колесо для огляду вузла", "targets": ["front-wheels"], "effect": "hub-expose"},
+        {"type": "trace", "marker": "Знайдіть маточину, підшипники та цапфу", "targets": ["front-hubs", "front-hub-bearing", "front-axle"]},
+        {"type": "route", "marker": "Розгляньте обидва підшипники в розібраному вузлі", "targets": ["front-hub-bearing"], "route": {"station": "wheel-hub-workbench", "stage": "inspect-bearing", "title": "Оглянути підшипники на верстаку"}}
+      ] },
+      "rear": { "actions": [
+        {"type": "trace", "marker": "Знайдіть задній міст, підшипники й маточину", "targets": ["rear-axle", "rear-hub-bearing", "rear-hubs"]},
+        {"type": "operate", "marker": "Відведіть фланець півосі для огляду", "targets": ["rear-axle-flange"], "effect": "rear-halfshaft", "result": "Момент передає піввісь. Вагове навантаження сприймають маточинні підшипники й балка."}
+      ] }
+    },
+    "compression": {
+      "prepare": { "actions": [
+        {"type": "choose", "marker": "За яких умов можна почати прокручування?", "targets": ["engine-shell"], "options": [{"label": "Паливо й запалювання ввімкнено", "value": 0}, {"label": "Автомобіль зафіксовано, коробка на нейтралі, паливо й запалювання вимкнено", "value": 1}], "answer": 1, "entry": {"model": "chassis", "target": "engine", "marker": "Відкрити розріз двигуна ЗМЗ-53"}, "result": "Умови підготовки для навчального вимірювання підтверджено."},
+        {"type": "operate", "marker": "Від’єднайте наконечник і підготуйте свічки", "targets": ["plug-boot"], "effect": "boot-off", "aids": ["plug-tool"], "result": "Перед заміром викручують усі свічки та перевіряють заряд акумулятора."},
+        {"type": "operate", "marker": "Звільніть гніздо свічки № 1", "targets": ["spark-plug"], "effect": "plug-remove", "aids": ["plug-tool"], "result": "Гніздо № 1 відкрите. В інших циліндрах для виміру діють за тією самою процедурою."}
+      ] },
+      "fit-gauge": { "actions": [
+        {"type": "select", "marker": "Знайдіть гніздо свічки циліндра № 1", "targets": ["cylinder-cutaway"], "effect": "plug-removed"},
+        {"type": "operate", "marker": "Установіть герметичний адаптер компресометра", "targets": ["compression-gauge"], "effect": "gauge-fit", "cylinder": 1},
+        {"type": "operate", "marker": "Скиньте показ компресометра", "targets": ["compression-gauge"], "effect": "gauge-zero", "cylinder": 1, "result": "Адаптер установлено. Стрілка стоїть на нулі."}
+      ] },
+      "crank-and-read": { "actions": [
+        {"type": "operate", "marker": "Відкрийте дросель перед серією замірів", "targets": ["throttle-link"], "effect": "throttle-open", "result": "Збережіть цю умову для всіх восьми циліндрів."},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 1", "targets": ["piston-1"], "effect": "gauge-fit", "cylinder": 1, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 1", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 1, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.86},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 1", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 1", "value": "0,86 МПа"}]}, "effect": "gauge-hold", "cylinder": 1, "reading": 0.86},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 2", "targets": ["piston-2"], "effect": "gauge-fit", "cylinder": 2, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 2", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 2, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.84},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 2", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 2", "value": "0,84 МПа"}]}, "effect": "gauge-hold", "cylinder": 2, "reading": 0.84},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 3", "targets": ["piston-3"], "effect": "gauge-fit", "cylinder": 3, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 3", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 3, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.85},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 3", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 3", "value": "0,85 МПа"}]}, "effect": "gauge-hold", "cylinder": 3, "reading": 0.85},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 4", "targets": ["piston-4"], "effect": "gauge-fit", "cylinder": 4, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 4", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 4, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.61},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 4", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 4", "value": "0,61 МПа"}]}, "effect": "gauge-hold", "cylinder": 4, "reading": 0.61},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 5", "targets": ["piston-5"], "effect": "gauge-fit", "cylinder": 5, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 5", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 5, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.87},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 5", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 5", "value": "0,87 МПа"}]}, "effect": "gauge-hold", "cylinder": 5, "reading": 0.87},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 6", "targets": ["piston-6"], "effect": "gauge-fit", "cylinder": 6, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 6", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 6, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.83},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 6", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 6", "value": "0,83 МПа"}]}, "effect": "gauge-hold", "cylinder": 6, "reading": 0.83},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 7", "targets": ["piston-7"], "effect": "gauge-fit", "cylinder": 7, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 7", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 7, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.84},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 7", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 7", "value": "0,84 МПа"}]}, "effect": "gauge-hold", "cylinder": 7, "reading": 0.84},
+        {"type": "select", "marker": "Переставте та скиньте прилад для циліндра № 8", "targets": ["piston-8"], "effect": "gauge-fit", "cylinder": 8, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Прокрутіть двигун стартером для циліндра № 8", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 8, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.85},
+        {"type": "measure", "marker": "Запишіть максимум у циліндрі № 8", "targets": ["compression-gauge"], "readout": {"label": "Навчальні покази компресії", "rows": [{"label": "Циліндр № 8", "value": "0,85 МПа"}]}, "effect": "gauge-hold", "cylinder": 8, "reading": 0.85},
+        {"type": "choose", "marker": "Який циліндр потребує повторного заміру?", "targets": [], "options": [{"label": "№ 1", "value": 0}, {"label": "№ 5", "value": 1}, {"label": "№ 4", "value": 2}], "answer": 2, "result": "Розкид навчальних показів 0,87 − 0,61 = 0,26 МПа."}
+      ] },
+      "interpret": { "actions": [
+        {"type": "select", "marker": "Виберіть циліндр № 4 для повторного тесту", "targets": ["piston-4"], "effect": "gauge-fit", "cylinder": 4, "aids": ["compression-gauge"]},
+        {"type": "operate", "marker": "Повторіть прокручування за тих самих умов", "targets": ["starter"], "effect": "gauge-crank", "cylinder": 4, "aids": ["compression-gauge"], "angle": 720, "angleFrom": 0, "reading": 0.61},
+        {"type": "measure", "marker": "Зіставте тиск і геометричний ступінь стискання", "targets": ["compression-gauge"], "readout": {"label": "Різні величини", "rows": [{"label": "Повторний навчальний показ циліндра № 4", "value": "0,61 МПа"}, {"label": "Ступінь стискання ЗМЗ-53", "value": "6,7"}]}, "effect": "gauge-hold", "cylinder": 4, "reading": 0.61},
+        {"type": "choose", "marker": "Що перевірити для локалізації втрати тиску?", "targets": [], "options": [{"label": "Замість тиску записати 6,7 МПа", "value": 0}, {"label": "Виконати перевірку герметичності", "value": 1}], "answer": 1, "result": "Тест герметичності допоможе розрізнити витік через клапани, кільця або прокладку."}
+      ] }
+    },
+    "spark-plugs": {
+      "identify": { "actions": [
+        {"type": "trace", "marker": "Знайдіть свічку й наконечник її проводу", "targets": ["spark-plug", "plug-boot"], "entry": {"model": "chassis", "target": "engine", "marker": "Відкрити розріз двигуна ЗМЗ-53"}},
+        {"type": "choose", "marker": "Яку свічку наводить довідник для цього виконання?", "targets": [], "options": [{"label": "Свічку без ущільнення", "value": 0}, {"label": "А11-У з ущільнювальним кільцем", "value": 1}], "answer": 1, "result": "Перед заміною звірте свічку з документацією конкретного двигуна."}
+      ] },
+      "remove": { "actions": [
+        {"type": "operate", "marker": "Від’єднайте позначений наконечник", "targets": ["plug-boot"], "effect": "boot-off"},
+        {"type": "select", "marker": "Виберіть свічковий ключ після очищення гнізда", "targets": ["plug-tool"]},
+        {"type": "operate", "marker": "Викрутіть і вийміть свічку", "targets": ["spark-plug"], "effect": "plug-remove", "aids": ["plug-tool"], "result": "Огляньте різьбу, ізолятор і електроди знятої свічки."}
+      ] },
+      "check-gap": { "actions": [
+        {"type": "select", "marker": "Виберіть круглий дротяний щуп", "targets": ["wire-gauge"], "effect": "plug-removed"},
+        {"type": "measure", "marker": "Уведіть щуп між електродами", "targets": ["spark-plug"], "readout": {"label": "Довідниковий проміжок А11-У", "rows": [{"label": "Нижня межа", "value": "0,80 мм"}, {"label": "Верхня межа", "value": "0,90 мм"}]}, "effect": "spark-gap", "aids": ["wire-gauge"], "result": "Міряйте між бічним і центральним електродами."}
+      ] },
+      "fit": { "actions": [
+        {"type": "operate", "marker": "Наживіть свічку від руки в чистому гнізді", "targets": ["spark-plug"], "effect": "plug-install"},
+        {"type": "operate", "marker": "Посадіть ущільнювальне кільце свічковим ключем", "targets": ["plug-tool"], "effect": "plug-tighten", "result": "Порядок затягування звірено зі специфікацією свічки й головки."},
+        {"type": "operate", "marker": "Поверніть наконечник на той самий циліндр", "targets": ["plug-boot"], "effect": "boot-on", "result": "Наконечник установлено на циліндр № 1."}
+      ] }
+    },
+    "engine-oil": {
+      "identify": { "actions": [
+        {"type": "trace", "marker": "Знайдіть піддон і нижню зливну пробку", "targets": ["oil-pan", "oil-drain-plug"], "entry": {"model": "chassis", "target": "engine", "marker": "Відкрити розріз двигуна ЗМЗ-53"}, "view": "underside"},
+        {"type": "trace", "marker": "Знайдіть оливоналивний патрубок та щуп", "targets": ["oil-filler", "oil-dipstick"], "result": "Пробка внизу призначена для зливу. Рівень читають на щупі."}
+      ] },
+      "drain": { "actions": [
+        {"type": "operate", "marker": "Підставте ємність під піддон", "targets": ["oil-tray"], "effect": "oil-tray-in", "view": "underside"},
+        {"type": "operate", "marker": "Відкрутіть зливну пробку та злийте оливу", "targets": ["oil-drain-plug"], "effect": "oil-drain", "aids": ["oil-tray"], "view": "underside"},
+        {"type": "trace", "marker": "Огляньте зливну пробку й ущільнення", "targets": ["oil-drain-plug", "oil-seal"]},
+        {"type": "operate", "marker": "Установіть пробку з ущільненням", "targets": ["oil-drain-plug"], "effect": "oil-close", "result": "Злив закрито. Відпрацьована олива залишається в ємності."}
+      ] },
+      "clean-filter": { "actions": [
+        {"type": "operate", "marker": "Зніміть кожух відцентрового фільтра", "targets": ["oil-filter-cover"], "effect": "filter-open", "aids": ["oil-filter-rotor"]},
+        {"type": "operate", "marker": "Очистьте ротор від осаду", "targets": ["oil-filter-rotor"], "effect": "filter-clean", "aids": ["oil-filter-cover"]},
+        {"type": "operate", "marker": "Поверніть кожух на перевірене ущільнення", "targets": ["oil-filter-cover"], "effect": "filter-close", "result": "Корпус зібрано. Для переробленої системи звірте встановлений фільтр."}
+      ] },
+      "fill": { "actions": [
+        {"type": "operate", "marker": "Заправте оливу через наливний патрубок", "targets": ["oil-filler"], "effect": "oil-fill", "aids": ["oil-funnel"]},
+        {"type": "operate", "marker": "Вийміть і витріть щуп, вставте його до упору", "targets": ["oil-dipstick"], "effect": "dipstick-wipe"},
+        {"type": "measure", "marker": "Знову вийміть щуп і прочитайте слід", "targets": ["oil-dipstick"], "readout": {"label": "Навчальний рівень оливи", "rows": [{"label": "Слід на щупі", "value": "біля верхньої мітки «П»"}, {"label": "Місткість за довідником", "value": "8 л"}]}, "effect": "dipstick-read", "result": "Рівень біля «П» без перевищення. Обсяг при заміні залежить від залишку."}
+      ] },
+      "verify": { "actions": [
+        {"type": "operate", "marker": "Коротко запустіть двигун і дочекайтеся індикації тиску", "targets": ["ignition-control"], "effect": "oil-start", "aids": ["oil-pressure"]},
+        {"type": "trace", "marker": "Перевірте індикацію, пробку і корпус фільтра", "targets": ["oil-pressure", "oil-drain-plug", "oil-filter-cover"], "result": "У навчальній перевірці тиск установився, свіжого сліду оливи немає."},
+        {"type": "operate", "marker": "Зупиніть двигун і дайте оливі стекти", "targets": ["ignition-control"], "effect": "oil-stop"},
+        {"type": "measure", "marker": "Перевірте рівень після стікання", "targets": ["oil-dipstick"], "readout": {"label": "Контроль після короткого пуску", "rows": [{"label": "Рівень", "value": "біля «П»"}, {"label": "Стики", "value": "сухі"}]}, "effect": "dipstick-read"}
+      ] }
+    },
+    "valve-lash": {
+      "cold": { "actions": [
+        {"type": "choose", "marker": "За якої температури виконують цю перевірку?", "targets": ["engine-shell"], "options": [{"label": "Холодний двигун, 15–20 °C", "value": 0}, {"label": "Відразу після прогріву", "value": 1}], "answer": 0, "entry": {"model": "chassis", "target": "engine", "marker": "Відкрити розріз двигуна ЗМЗ-53"}},
+        {"type": "operate", "marker": "Відкрийте кришку клапанів циліндра № 1", "targets": ["valve-cover"], "effect": "valve-cover-off", "aids": ["rocker-arm"]},
+        {"type": "trace", "marker": "Знайдіть коромисло й торець стрижня клапана", "targets": ["rocker-arm", "intake-valve"], "result": "Щуп вводять між носком коромисла й торцем стрижня."}
+      ] },
+      "compression-tdc": { "actions": [
+        {"type": "rotate", "marker": "Знайдіть ВМТ наприкінці стискання № 1 · 360°", "targets": ["crankshaft"], "angle": 360, "angleFrom": 180},
+        {"type": "trace", "marker": "Підтвердьте закриття обох клапанів", "targets": ["intake-valve", "exhaust-valve"], "result": "Обидва клапани закриті в положенні регулювання циліндра № 1."}
+      ] },
+      "measure-lash": { "actions": [
+        {"type": "select", "marker": "Виберіть плоский щуп", "targets": ["lash-gauge"], "aids": ["rocker-arm"]},
+        {"type": "measure", "marker": "Уведіть пластину між коромислом і впускним клапаном", "targets": ["intake-valve"], "readout": {"label": "Довідниковий зазор холодного ЗМЗ-53", "rows": [{"label": "Впускний", "value": "0,25–0,30 мм"}]}, "effect": "lash-measure", "aids": ["lash-gauge", "rocker-arm"]},
+        {"type": "measure", "marker": "Повторіть перевірку випускного клапана", "targets": ["exhaust-valve"], "readout": {"label": "Довідниковий зазор холодного ЗМЗ-53", "rows": [{"label": "Випускний", "value": "0,25–0,30 мм"}]}, "effect": "lash-measure", "anchor": "exhaust-valve", "aids": ["lash-gauge", "rocker-arm"], "result": "Пластина має проходити з легким опором."}
+      ] },
+      "set-lash": { "actions": [
+        {"type": "operate", "marker": "Послабте контргайку коромисла", "targets": ["lash-locknut"], "effect": "lash-unlock", "aids": ["rocker-arm", "lash-screw"]},
+        {"type": "operate", "marker": "Поверніть регулювальний гвинт до легкого опору щупа", "targets": ["lash-screw"], "effect": "lash-adjust", "aids": ["rocker-arm", "lash-gauge", "lash-locknut"]},
+        {"type": "operate", "marker": "Утримайте гвинт і затягніть контргайку", "targets": ["lash-locknut"], "effect": "lash-lock", "aids": ["rocker-arm", "lash-screw"]},
+        {"type": "measure", "marker": "Знову введіть плоский щуп", "targets": ["lash-gauge"], "readout": {"label": "Навчальна перевірка", "rows": [{"label": "Щуп у зазорі", "value": "проходить з легким опором"}]}, "effect": "lash-measure", "aids": ["rocker-arm"], "result": "Якщо зазор змінився після затягування, повторіть регулювання."}
+      ] },
+      "next-cylinder": { "actions": [
+        {"type": "rotate", "marker": "Поверніть колінчастий вал від 360° ще на 90°", "targets": ["crankshaft"], "angle": 450, "angleFrom": 360},
+        {"type": "select", "marker": "Знайдіть наступний циліндр № 5", "targets": ["piston-5"], "result": "Порядок роботи 1–5–4–2–6–3–7–8. На № 5 повторюють контроль обох клапанів."}
+      ] }
+    },
+    "wheel-alignment": {
+      "prepare": { "actions": [
+        {"type": "trace", "marker": "Перевірте передні колеса, маточини та рульове керування", "targets": ["front-wheels", "front-hubs", "steering"], "view": "front"},
+        {"type": "operate", "marker": "Виставте передні колеса прямо", "targets": ["steering"], "effect": "toe-straight", "view": "front", "result": "Вимірювання виконують на рівному посту за записаного стану навантаження."}
+      ] },
+      "measure-toe": { "actions": [
+        {"type": "measure", "marker": "Прикладіть мірну рейку до задніх точок ободів", "targets": ["toe-rear"], "readout": {"label": "Умовний відлік на висоті осі", "rows": [{"label": "Задні точки", "value": "1400 мм"}]}, "effect": "toe-read-before", "view": "front"},
+        {"type": "measure", "marker": "Прикладіть мірну рейку до передніх точок ободів", "targets": ["toe-front"], "readout": {"label": "Умовний відлік на висоті осі", "rows": [{"label": "Передні точки", "value": "1395 мм"}]}, "effect": "toe-read-before", "view": "front"},
+        {"type": "choose", "marker": "Задній відлік 1400 мм, передній 1395 мм. Яке сумарне сходження?", "targets": [], "options": [{"label": "−5 мм", "value": 0}, {"label": "+5 мм", "value": 1}, {"label": "+2 мм", "value": 2}], "answer": 1, "result": "Умовні +5 мм перевищують довідниковий діапазон 0–3 мм."}
+      ] },
+      "measure-angles": { "actions": [
+        {"type": "measure", "marker": "Порівняйте площину колеса з вертикаллю спереду", "targets": ["camber-gauge"], "readout": {"label": "Довідникові кути", "rows": [{"label": "Розвал", "value": "1° ± 15′"}]}, "view": "front", "effect": "angle-read"},
+        {"type": "measure", "marker": "Покажіть вісь шворня у вигляді спереду", "targets": ["kingpin-gauge"], "readout": {"label": "Довідникові кути", "rows": [{"label": "Поперечний нахил", "value": "8° ± 30′"}]}, "view": "front", "effect": "angle-read"},
+        {"type": "measure", "marker": "Перевірте вісь шворня у вигляді збоку", "targets": ["kingpin-gauge"], "readout": {"label": "Довідникові кути", "rows": [{"label": "Поздовжній нахил", "value": "2°30′ ± 30′"}]}, "view": "side", "effect": "angle-read", "result": "Кути наведено для повного навантаження ГАЗ-53А."}
+      ] },
+      "adjust-toe": { "actions": [
+        {"type": "operate", "marker": "Послабте лівий стяжний хомут", "targets": ["tie-clamp-left"], "effect": "tie-unlock", "view": "underside"},
+        {"type": "operate", "marker": "Послабте правий стяжний хомут", "targets": ["tie-clamp-right"], "effect": "tie-unlock", "view": "underside"},
+        {"type": "operate", "marker": "Поверніть поперечну тягу та змініть її довжину", "targets": ["tie-rod"], "effect": "tie-adjust", "view": "underside", "result": "Обидва колеса повернулися на умовний кут. Точний результат визначає повторний вимір."},
+        {"type": "trace", "marker": "Зафіксуйте обидва хомути", "targets": ["tie-clamp-left", "tie-clamp-right"], "effect": "tie-lock", "view": "underside", "result": "Тягу зафіксовано. Хомути вирівняно."}
+      ] },
+      "remeasure": { "actions": [
+        {"type": "measure", "marker": "Прикладіть мірну рейку до задніх точок ободів", "targets": ["toe-rear"], "readout": {"label": "Умовний відлік на висоті осі", "rows": [{"label": "Задні точки", "value": "1400 мм"}]}, "effect": "toe-read-after", "view": "front"},
+        {"type": "measure", "marker": "Прикладіть мірну рейку до передніх точок ободів", "targets": ["toe-front"], "readout": {"label": "Умовний відлік на висоті осі", "rows": [{"label": "Передні точки", "value": "1398 мм"}]}, "effect": "toe-read-after", "view": "front"},
+        {"type": "choose", "marker": "Який результат отримано після регулювання?", "targets": [], "options": [{"label": "+5 мм, сходження завелике", "value": 0}, {"label": "−2 мм, розходження", "value": 1}, {"label": "+2 мм, у межах діапазону", "value": 2}], "answer": 2, "result": "До зміни було +5 мм, після +2 мм за тих самих умов."}
+      ] }
+    },
+    "suspension-service": {
+      "inspect": { "actions": [
+        {"type": "trace", "marker": "Огляньте пакет листів, стрем’янку, кронштейн і амортизатор", "targets": ["front-springs", "spring-clamp", "spring-shackle", "front-damper"], "view": "side"},
+        {"type": "choose", "marker": "Для вправи виявлено тріщину листа. Яку дію обрати?", "targets": ["front-springs"], "options": [{"label": "Залишити пакет і підтягнути колесо", "value": 0}, {"label": "Відновити пакет або замінити ресору в зборі", "value": 1}], "answer": 1, "result": "Для наступного кроку вибрано заміну передньої ресори в зборі."}
+      ] },
+      "support": { "actions": [
+        {"type": "operate", "marker": "Підведіть стійку опору рами", "targets": ["frame-stand"], "effect": "support-frame", "view": "side"},
+        {"type": "operate", "marker": "Окремо підтримайте передню балку", "targets": ["axle-stand"], "effect": "support-axle", "aids": ["frame-stand"], "view": "side"},
+        {"type": "operate", "marker": "Зніміть робоче навантаження з пакета", "targets": ["front-springs"], "effect": "spring-unload", "aids": ["frame-stand", "axle-stand"], "view": "side", "result": "Рама та передня балка підтримані незалежно."}
+      ] },
+      "replace": { "actions": [
+        {"type": "operate", "marker": "Звільніть стрем’янку після розвантаження", "targets": ["spring-clamp"], "effect": "spring-unclamp", "aids": ["frame-stand", "axle-stand"], "view": "side"},
+        {"type": "operate", "marker": "Роз’єднайте кріплення кінців пакета", "targets": ["spring-shackle"], "effect": "spring-unpin", "aids": ["frame-stand", "axle-stand"], "view": "side"},
+        {"type": "operate", "marker": "Відведіть пошкоджену ресору в зборі", "targets": ["front-spring-pack"], "effect": "spring-lower", "aids": ["frame-stand", "axle-stand"], "view": "side"},
+        {"type": "operate", "marker": "Сумістіть новий пакет з балкою та кронштейнами", "targets": ["front-spring-pack"], "effect": "spring-install", "aids": ["spring-clamp", "spring-shackle", "frame-stand", "axle-stand"], "view": "side", "result": "Пакет посаджено на центровий болт; затягування виконуйте за робочою документацією."}
+      ] },
+      "verify": { "actions": [
+        {"type": "operate", "marker": "Поверніть підвіску під робоче навантаження", "targets": ["axle-stand"], "effect": "spring-load", "aids": ["frame-stand"], "view": "side"},
+        {"type": "trace", "marker": "Порівняйте обидві передні сторони й перевірте кріплення", "targets": ["wheel-front-left", "wheel-front-right", "spring-clamp"], "view": "front", "result": "Після втручання спереду повторіть контроль кутів установлення коліс."}
+      ] }
+    },
+    "gearbox-service": {
+      "diagnose": { "actions": [
+        {"type": "trace", "marker": "Огляньте стик картера, контрольну пробку та сапун", "targets": ["gearbox-shell", "transmission-fill", "transmission-breather"], "entry": {"model": "chassis", "target": "gearbox", "marker": "Відкрити 3D-розріз коробки передач"}},
+        {"type": "operate", "marker": "Перевірте хід механізму вибору передач", "targets": ["selector"], "effect": "selector-test", "result": "Привод перемикання перевіряють до висновку про демонтаж."},
+        {"type": "choose", "marker": "Що перевірити до розбирання за утрудненого перемикання?", "targets": [], "options": [{"label": "Лише карданний вал", "value": 0}, {"label": "Вимикання зчеплення та привод перемикання", "value": 1}], "answer": 1}
+      ] },
+      "oil-level": { "actions": [
+        {"type": "operate", "marker": "Відкрийте контрольну пробку на горизонтальному автомобілі", "targets": ["transmission-fill"], "effect": "transmission-open"},
+        {"type": "measure", "marker": "Перевірте рівень біля контрольного отвору", "targets": ["transmission-fill"], "readout": {"label": "Навчальний огляд оливи", "rows": [{"label": "Рівень", "value": "на рівні контрольного отвору"}]}, "effect": "transmission-level"},
+        {"type": "operate", "marker": "Поверніть контрольну пробку та огляньте стик", "targets": ["transmission-fill"], "effect": "transmission-close", "result": "Затягнуте з’єднання перевіряють на витік."}
+      ] },
+      "disconnect": { "actions": [
+        {"type": "operate", "marker": "Встановіть незалежні противідкотні упори", "targets": ["wheel-chock"], "effect": "chock-set", "view": "underside"},
+        {"type": "operate", "marker": "Підведіть монтажний пристрій під коробку", "targets": ["transmission-jack"], "effect": "transmission-support", "view": "underside"},
+        {"type": "trace", "marker": "Послідовно звільніть приводи коробки й гальма", "targets": ["shift-link", "clutch-link", "brake-link", "speedometer-link"], "aids": ["transmission-jack"], "effect": "transmission-links", "view": "underside"},
+        {"type": "operate", "marker": "Від’єднайте передній фланець підтриманого кардана", "targets": ["cardan-flange-front"], "effect": "transmission-cardan-off", "aids": ["transmission-jack", "shaft-support-front"], "view": "underside", "result": "Автомобіль утримують незалежні упори. Коробку та вал підтримано окремо."}
+      ] },
+      "replace": { "actions": [
+        {"type": "operate", "marker": "Відведіть коробку назад уздовж осі первинного вала", "targets": ["gearbox"], "effect": "transmission-slide", "aids": ["transmission-jack"], "view": "underside"},
+        {"type": "operate", "marker": "Опустіть коробку монтажним пристроєм", "targets": ["transmission-jack"], "effect": "transmission-lower", "view": "underside"},
+        {"type": "operate", "marker": "Сумістіть замінну коробку з картером зчеплення", "targets": ["gearbox"], "effect": "transmission-seat", "aids": ["transmission-jack"], "view": "underside", "result": "Бурт та шліци суміщено, картер без перекосу сів на місце."}
+      ] },
+      "verify": { "actions": [
+        {"type": "trace", "marker": "Відновіть кардан і приводи коробки та гальма", "targets": ["cardan-flange-front", "shift-link", "brake-link"], "effect": "transmission-restore", "view": "underside"},
+        {"type": "operate", "marker": "Перевірте вибір передач на нерухомому автомобілі", "targets": ["shift-link"], "effect": "selector-test", "view": "underside"},
+        {"type": "trace", "marker": "Підтвердьте дію зчеплення і стоянкового гальма", "targets": ["clutch", "brakes", "gearbox"], "view": "underside", "result": "Звірте рівень оливи та герметичність перед дозволеним контрольним випробуванням."}
+      ] }
+    },
+    "hub-bearings": {
+      "check-play": { "actions": [
+        {"type": "operate", "marker": "Підпріть і розвантажте праве переднє колесо", "targets": ["axle-stand"], "effect": "support-axle", "view": "front"},
+        {"type": "operate", "marker": "Прокрутіть праве переднє колесо", "targets": ["wheel-front-right"], "effect": "hub-spin", "aids": ["axle-stand"]},
+        {"type": "operate", "marker": "Перевірте осьове переміщення маточини відносно цапфи", "targets": ["wheel-front-right"], "effect": "hub-play", "aids": ["axle-stand", "hub-indicator"], "result": "Рух маточини відносно цапфи слід відрізняти від люфту самого шворня."}
+      ] },
+      "disassemble": { "actions": [
+        {"type": "operate", "marker": "Відкрийте правий передній колісний вузол для огляду", "targets": ["front-wheels"], "effect": "hub-expose"},
+        {"type": "select", "marker": "Знайдіть піввісь перед доступом до задньої гайки", "targets": ["rear-axle-flange"]},
+        {"type": "route", "marker": "Перейдіть до послідовного зняття ковпака, шплінта й гайки", "targets": ["front-hubs"], "route": {"station": "wheel-hub-workbench", "stage": "remove-hub-cap", "title": "Розібрати передню маточину в практикумі", "until": "open-hub"}}
+      ] },
+      "inspect": { "actions": [
+        {"type": "operate", "marker": "Відсуньте колесо та огляньте доріжки кочення", "targets": ["front-hub-bearing"], "effect": "hub-expose"},
+        {"type": "choose", "marker": "Яке мастило отримують підшипники штатної задньої маточини?", "targets": ["rear-hub-bearing"], "options": [{"label": "Оливу з картера моста", "value": 0}, {"label": "Оливу з картера коробки", "value": 1}], "answer": 0},
+        {"type": "route", "marker": "Вийміть підшипник та огляньте його ролики", "targets": ["front-hub-bearing"], "route": {"station": "wheel-hub-workbench", "stage": "inspect-bearing", "title": "Оглянути підшипник на верстаку"}}
+      ] },
+      "adjust": { "actions": [
+        {"type": "operate", "marker": "Поверніть колесо для посадки роликів", "targets": ["wheel-front-right"], "effect": "hub-spin"},
+        {"type": "choose", "marker": "Чим стопориться передня корончаста гайка?", "targets": ["front-hubs"], "options": [{"label": "Стопорною шайбою і контргайкою як на задній осі", "value": 0}, {"label": "Шплінтом", "value": 1}], "answer": 1},
+        {"type": "route", "marker": "Установіть підшипник, шайбу, гайку та шплінт", "targets": ["front-hubs"], "route": {"station": "wheel-hub-workbench", "stage": "close-hub", "title": "Відрегулювати й застопорити маточину"}}
+      ] },
+      "verify": { "actions": [
+        {"type": "operate", "marker": "Прокрутіть зібране праве колесо", "targets": ["wheel-front-right"], "effect": "hub-spin"},
+        {"type": "trace", "marker": "Огляньте маточину та гальмівний вузол", "targets": ["front-hubs", "brakes"], "result": "Підвищений нагрів потребує перевірки і підшипника, і гальмівного барабана."},
+        {"type": "route", "marker": "Перевірте затягування гайок зібраного колеса", "targets": ["front-wheels"], "route": {"station": "wheel-hub-workbench", "stage": "complete", "title": "Повернути колесо під навантаження і затягнути гайки"}}
+      ] }
+    },
+    "cardan-service": {
+      "diagnose": { "actions": [
+        {"type": "operate", "marker": "Зафіксуйте автомобіль від руху", "targets": ["wheel-chock"], "effect": "chock-set"},
+        {"type": "trace", "marker": "Перевірте обидва вали й середній шарнір", "targets": ["cardan-front", "cardan-rear", "cardan-joint"], "view": "underside"},
+        {"type": "route", "marker": "Огляньте вали та знайдіть проміжну опору в канаві", "targets": ["cardan"], "route": {"station": "underbody-pit", "stage": "inspect-shaft", "title": "Оглянути карданну передачу в канаві", "until": "check-support"}}
+      ] },
+      "mark": { "actions": [
+        {"type": "operate", "marker": "Нанесіть збіжні мітки переднього фланця", "targets": ["cardan-flange-front"], "effect": "cardan-mark", "view": "underside"},
+        {"type": "operate", "marker": "Нанесіть збіжні мітки на шліцьове з’єднання", "targets": ["cardan-joint"], "effect": "cardan-mark", "view": "underside"},
+        {"type": "operate", "marker": "Нанесіть мітки заднього фланця", "targets": ["cardan-flange-rear"], "effect": "cardan-mark", "view": "underside", "result": "Мітки зберігають взаємне положення фланців і вилок."}
+      ] },
+      "remove": { "actions": [
+        {"type": "operate", "marker": "Підтримайте проміжний вал", "targets": ["shaft-support-front"], "effect": "cardan-support", "view": "underside"},
+        {"type": "operate", "marker": "Окремо підтримайте задній вал", "targets": ["shaft-support-rear"], "effect": "cardan-support", "view": "underside"},
+        {"type": "trace", "marker": "Роз’єднайте передній і задній фланці та проміжну опору", "targets": ["cardan-flange-front", "cardan-flange-rear", "shaft-bearing"], "effect": "cardan-detach", "view": "underside"},
+        {"type": "operate", "marker": "Опустіть комплект з обох валів", "targets": ["cardan"], "effect": "cardan-lower", "aids": ["shaft-support-front", "shaft-support-rear"], "view": "underside", "result": "Вали знято як комплект. Мітки збережено."}
+      ] },
+      "inspect": { "actions": [
+        {"type": "operate", "marker": "Установіть індикатор біля труби на опорах", "targets": ["shaft-indicator"], "effect": "cardan-indicator", "aids": ["shaft-bench"], "view": "side"},
+        {"type": "measure", "marker": "Повільно прокрутіть вал і спостерігайте за індикатором", "targets": ["cardan-rear"], "readout": {"label": "Умовний контроль биття", "rows": [{"label": "Покажчик", "value": "переміщується за оберт"}]}, "effect": "cardan-runout", "aids": ["shaft-indicator", "shaft-bench"], "view": "side"},
+        {"type": "trace", "marker": "Окремо перевірте шарнір і проміжну опору", "targets": ["cardan-joint", "shaft-bearing"], "view": "underside", "result": "Биття й люфт перевіряють до балансування. Конкретний допуск визначає документація на вузол."}
+      ] },
+      "balance": { "actions": [
+        {"type": "operate", "marker": "Забазуйте обидва вали разом на стенді", "targets": ["shaft-bench"], "effect": "balance-mount", "view": "side"},
+        {"type": "measure", "marker": "Запустіть контрольне обертання комплекту", "targets": ["cardan-rear"], "readout": {"label": "Умовне балансування", "rows": [{"label": "Початковий сигнал", "value": "виявлено амплітуду і фазу"}]}, "effect": "balance-run", "aids": ["shaft-bench", "shaft-indicator"], "view": "side"},
+        {"type": "operate", "marker": "Додайте умовний коригувальний вантаж у визначеній площині", "targets": ["balance-weight"], "effect": "balance-weight-fit", "aids": ["shaft-bench"], "view": "side"},
+        {"type": "measure", "marker": "Повторіть вимір після корекції", "targets": ["cardan-rear"], "readout": {"label": "Умовне балансування", "rows": [{"label": "Залишковий сигнал", "value": "зменшився після корекції"}]}, "effect": "balance-retest", "aids": ["shaft-bench", "shaft-indicator", "balance-weight"], "view": "side", "result": "Стенд ілюструє амплітуду та фазу. Робочі значення визначають для конкретного вузла й устаткування."}
+      ] },
+      "refit": { "actions": [
+        {"type": "operate", "marker": "Підніміть комплект і сумістіть збережені мітки", "targets": ["cardan"], "effect": "cardan-raise", "aids": ["shaft-support-front", "shaft-support-rear"], "view": "underside"},
+        {"type": "trace", "marker": "Закріпіть обидва фланці й проміжну опору", "targets": ["cardan-flange-front", "cardan-flange-rear", "shaft-bearing"], "effect": "cardan-attach", "view": "underside"},
+        {"type": "operate", "marker": "Перевірте свободу ковзного з’єднання", "targets": ["cardan-rear"], "effect": "cardan-slip-check", "view": "underside", "result": "Перед контрольним випробуванням підтвердьте зазори до сусідніх деталей і відсутність витоку мастила."}
+      ] }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162723">
+  <meta name="description" content="Практичні вправи ГАЗ-53А з обслуговування переднього колеса, маточини й карданної передачі.">
+  <title>Практикум автосервісу ГАЗ-53 · AutoMethods</title>
+  <link rel="icon" href="./automethods-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./service-bay.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="./service-bay.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><img src="./automethods-mark.svg" width="32" height="32" alt="">Стенд ГАЗ-53</a>
+      <a class="service-link" id="service-lab-link" href="https://automethods.com/projects/service-equipment/">Лабораторія автосервісу</a>
+      <div class="languages" role="group" aria-label="Мова">
+        <button type="button" lang="uk" data-language="uk" aria-label="Українська">УК</button>
+        <button type="button" lang="en" data-language="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="practice-main">
+    <div class="intro">
+      <h1>Практикум автосервісу ГАЗ-53</h1>
+      <p>Оберіть робоче місце. Беріть потрібний інструмент і працюйте з деталями на стенді.</p>
+    </div>
+    <p id="bay-loading" role="status">Завантажуємо вправи…</p>
+    <noscript><p>Для роботи з практикумом увімкніть JavaScript у браузері.</p></noscript>
+    <div id="bay" hidden>
+      <div class="selectors">
+        <nav class="segmented modes" id="bay-stations" aria-label="Робочі місця"></nav>
+        <a id="back-to-lesson" class="bay-return" href="./#service/hub-bearings/disassemble">До пояснення в уроці</a>
+      </div>
+      <div class="bench practice-layout">
+        <section class="viewer practice-viewer" aria-label="Робоче місце">
+          <div class="viewer-top">
+            <div class="segmented model-controls" id="bay-views" role="group" aria-label="Ракурс"></div>
+            <div class="segmented view-controls" role="group" aria-label="Спосіб візуалізації">
+              <button type="button" id="bay-3d-button" aria-pressed="true">3D-стенд</button>
+              <button type="button" id="bay-diagram-button" aria-pressed="false">Схема</button>
+            </div>
+          </div>
+          <div class="stage bay-stage" id="bay-stage" data-view="poster">
+            <img id="bay-poster" class="stage-poster" alt="Робоче місце ГАЗ-53А">
+            <div id="bay-map" class="bay-map" hidden>
+              <div id="wheel-map" class="wheel-map" aria-label="Схема переднього правого колеса"></div>
+              <div id="pit-map" class="pit-map" hidden></div>
+            </div>
+            <div id="bay-scene" class="scene3d" hidden>
+              <canvas id="bay-canvas" aria-hidden="true"></canvas>
+              <div id="bay-hotspots" class="hotspots" role="group" aria-label="Інструменти та деталі на 3D-сцені"></div>
+            </div>
+            <p class="stage-caption" id="bay-caption">Майстерня ГАЗ-53А</p>
+          </div>
+          <p id="bay-status" class="bay-status" role="status" hidden></p>
+          <div class="viewer-bottom bay-bottom">
+            <span id="bay-position"></span>
+            <div id="bay-camera" class="segmented" role="group" aria-label="Керування камерою" hidden>
+              <button type="button" data-camera="left" aria-label="Повернути вліво">↶</button>
+              <button type="button" data-camera="right" aria-label="Повернути вправо">↷</button>
+              <button type="button" data-camera="near" aria-label="Наблизити">+</button>
+              <button type="button" data-camera="far" aria-label="Віддалити">−</button>
+            </div>
+          </div>
+        </section>
+        <section class="exercise bay-exercise" aria-labelledby="bay-title">
+          <div class="lesson-heading">
+            <h2 id="bay-title"></h2>
+            <p id="bay-summary"></p>
+          </div>
+          <div class="bay-progress">
+            <label id="bay-count" for="bay-progress"></label>
+            <progress id="bay-progress" value="0" max="1"></progress>
+          </div>
+          <h3 id="bay-step"></h3>
+          <p id="bay-instruction"></p>
+          <div class="bay-action" id="bay-action"></div>
+          <div id="bay-feedback" class="result bay-feedback" role="status" aria-live="polite" hidden></div>
+          <p id="bay-observation" class="bay-observation" hidden></p>
+          <div id="bay-tools-box" class="bay-tools-box">
+            <h4 id="bay-tool-hint">Інструменти</h4>
+            <div id="bay-tools" class="bay-buttons" role="group" aria-label="Інструменти"></div>
+          </div>
+          <details class="step-detail" id="bay-components">
+            <summary>Дії з деталями</summary>
+            <div id="bay-components-list" class="bay-buttons"></div>
+          </details>
+          <details class="step-detail" id="bay-self-check" hidden><summary>Перевірте себе</summary><p id="bay-check-text"></p></details>
+          <details class="step-detail" id="bay-references" hidden><summary>Джерела вправи</summary><ul id="bay-reference-list"></ul></details>
+          <div class="pagination">
+            <button type="button" id="bay-reset">Почати спочатку</button>
+          </div>
+        </section>
+      </div>
+      <section class="related-practice" aria-labelledby="related-heading">
+        <h2 id="related-heading">Вправи на обладнанні лабораторії</h2>
+        <ul id="bay-external"></ul>
+      </section>
+      <footer><p id="bay-scope"></p><p id="bay-note"></p></footer>
+    </div>
+  </main>
+</body>
+</html>

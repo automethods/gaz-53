@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172725">
+  <meta name="description" content="Навчальний стенд ГАЗ-53А з тривимірною моделлю, розрізами агрегатів і покроковими вправами з автосервісу.">
+  <title>ГАЗ-53 · Навчальний стенд AutoMethods</title>
+  <link rel="icon" href="./automethods-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="guided-stand">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://automethods.com/"><img src="./automethods-mark.svg" width="30" height="30" alt="">AutoMethods</a>
+      <a class="service-link" id="service-link" href="https://automethods.com/projects/service-equipment/">Лабораторія автосервісу</a>
+      <div class="languages" role="group" aria-label="Мова">
+        <button type="button" lang="uk" data-language="uk" aria-label="Українська">УК</button>
+        <button type="button" lang="en" data-language="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Навчальний стенд ГАЗ-53</h1>
+      <a class="workshop-link" href="./service-bay.html">Практикум автосервісу <span aria-hidden="true">↗</span></a>
+    </div>
+    <noscript><p>Для відкриття уроків увімкніть JavaScript у браузері.</p></noscript>
+    <div id="lab">
+      <div class="selectors">
+        <nav class="segmented modes" id="modes" aria-label="Режим навчання"></nav>
+        <label class="select-line" for="lessons"><span>Урок</span><select id="lessons" disabled><option>Робочий цикл двигуна ЗМЗ-53</option></select></label>
+      </div>
+      <div class="bench">
+        <section class="viewer" aria-label="Інтерактивна модель">
+          <div class="viewer-top">
+            <div class="segmented model-controls" id="models" role="group" aria-label="Вузол для перегляду"></div>
+            <div class="segmented view-controls" role="group" aria-label="Спосіб візуалізації">
+              <button type="button" id="show-3d" aria-pressed="true" disabled>3D-модель</button>
+              <button type="button" id="show-diagram" aria-pressed="false" disabled>Схема</button>
+            </div>
+          </div>
+          <div class="stage" id="stage" data-view="3d" data-ready="false">
+            <img class="stage-poster" id="stage-poster" src="./models/chassis.webp" width="1200" height="720" alt="ГАЗ-53А, вигляд спереду збоку" fetchpriority="high">
+            <p class="stage-caption" id="stage-caption">ГАЗ-53А</p>
+            <canvas id="diagram" role="img" aria-label="Навчальна схема поточного кроку" hidden></canvas>
+            <div class="scene3d" id="scene3d" aria-busy="true">
+              <canvas id="viewport" aria-hidden="true"></canvas>
+              <div id="hotspots" class="hotspots" role="group" aria-label="Позначені деталі 3D-моделі"></div>
+            </div>
+            <div class="stage-status" id="stage-status" role="status">Завантажуємо 3D-модель…</div>
+            <div class="stage-tip" id="stage-tip" hidden>Зсув виду — Shift і перетягування або рух двома пальцями.</div>
+          </div>
+          <div class="viewer-bottom">
+            <div class="view-actions" id="view-actions" hidden>
+              <button type="button" id="rotate-left" aria-label="Повернути вліво" title="Повернути вліво">↶</button>
+              <button type="button" id="rotate-right" aria-label="Повернути вправо" title="Повернути вправо">↷</button>
+              <button type="button" id="zoom-out" aria-label="Віддалити" title="Віддалити">−</button>
+              <button type="button" id="zoom-in" aria-label="Наблизити" title="Наблизити">+</button>
+              <button type="button" id="pan-view" aria-pressed="false" title="Переміщувати зображення перетягуванням">Зсув виду</button>
+              <button type="button" id="reset-view" title="Скинути вид">Скинути вид</button>
+              <button type="button" id="cab-view" aria-pressed="false">У кабіні</button>
+              <button type="button" id="focus-part" title="Наблизити позначену деталь" hidden>До деталі</button>
+            </div>
+            <div class="view-actions reveal-actions" id="reveal-actions" hidden>
+              <button type="button" id="shell" aria-pressed="false">Прозорий корпус</button>
+              <button type="button" id="isolate" aria-pressed="false" hidden>Виділити вузол</button>
+            </div>
+            <div id="part-control" class="part-control" hidden>
+              <label for="part" class="sr-only">Деталь для самостійного огляду</label>
+              <select id="part"></select>
+            </div>
+            <p id="part-note" class="part-note" hidden></p>
+          </div>
+        </section>
+        <section class="exercise" aria-labelledby="lesson-title">
+          <div class="lesson-heading">
+            <h2 id="lesson-title">Робочий цикл двигуна ЗМЗ-53</h2>
+            <p id="lesson-summary" class="sr-only"></p>
+          </div>
+          <nav id="step-nav" aria-label="Кроки уроку"><ol id="steps"></ol></nav>
+          <div class="step-live" id="step-live" hidden>
+            <p id="step-count" class="step-count"></p>
+            <h3 id="step-title" tabindex="-1"></h3>
+            <p id="instruction"></p>
+            <div class="action-card" id="action-card">
+              <p id="action-hint"></p>
+              <div id="diagram-actions" class="action-controls" hidden></div>
+              <div id="operation" class="action-controls" hidden></div>
+              <div id="action-feedback" aria-live="polite" hidden></div>
+            </div>
+          </div>
+          <p id="startup" role="status">Завантажуємо уроки…</p>
+          <div class="result" id="result" hidden>
+            <h4>Що спостерігати</h4>
+            <p id="observation"></p>
+            <div id="readout" hidden></div>
+          </div>
+          <div id="pagination" class="pagination" hidden>
+            <button type="button" id="previous">← Назад</button>
+            <button type="button" id="next" class="primary">Далі →</button>
+          </div>
+          <details class="step-detail" id="check" hidden><summary>Перевірте себе</summary><p id="check-text"></p></details>
+          <details class="step-detail" id="sources" hidden><summary>Джерела кроку</summary><ul id="source-list"></ul></details>
+          <div id="lesson-practice" class="lesson-practice" hidden></div>
+          <p class="sr-only" id="announcement" role="status"></p>
+        </section>
+      </div>
+      <footer>
+        <p>Геометрію окремих вузлів і покази приладів спрощено для навчання. Перед роботою звірте процедуру з документацією конкретного автомобіля.</p>
+        <details class="step-detail" id="lesson-credits">
+          <summary>Автор і рецензент уроку «Робочий цикл двигуна ЗМЗ-53»</summary>
+          <p>Житомирський агротехнічний фаховий коледж</p>
+          <p>Автор — Богдан Ємець, викладач.</p>
+          <p>Консультант і рецензент — Сергій Мельничук, завідувач кафедри «Автомобільний транспорт».</p>
+        </details>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

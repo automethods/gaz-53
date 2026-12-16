@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "number": 1,
+      "id": "borisov-1973",
+      "title": "Борисов В. І., Гуткін С. Г., Ірхін І. В. та ін. Автомобиль ГАЗ-53А",
+      "edition": "За ред. О. Д. Просвірніна. 2-ге вид. Москва, Машиностроение, 1973. 381 с.",
+      "medium": "Історичний технічний довідник під редакцією головного конструктора ГАЗ",
+      "location": "https://djvu.online/file/2RFJ9r6LjoZCK",
+      "variant": "ГАЗ-53А",
+      "coverage": "Двигун та фази, трансмісія, передня вісь, підвіска, маточини, мащення і свічки"
+    },
+    {
+      "number": 2,
+      "id": "gaz-atlas-motor-1978",
+      "title": "Горьківський автомобільний завод. Атлас конструкций автомобилей ГАЗ-53А, ГАЗ-66, ГАЗ-52-04. Часть II. Двигатели. Кузова",
+      "edition": "Москва, Транспорт, 1978. Два томи, с. 1–240 і 241–470.",
+      "medium": "Заводський атлас робочих креслень",
+      "location": "Автомобільна бібліотека, ГАЗ, томи Motor 1–2",
+      "variant": "ГАЗ-53А, ГАЗ-66, ГАЗ-52-04",
+      "coverage": "Деталі кривошипно-шатунного механізму ГАЗ-53А. Локатори рахують фізичні аркуші PDF від першого.",
+      "localFiles": [
+        "Work/Literature/Transport/Automobiles/by brands/ГАЗ/Katalog delova i sklopova kamiona GAZ-53A, GAZ-66 i GAZ-52 Deo 1 Motor.pdf",
+        "Work/Literature/Transport/Automobiles/by brands/ГАЗ/Katalog delova i sklopova kamiona GAZ-53A, GAZ-66 i GAZ-52 Deo 2 Motor.pdf"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "kyslykov-lushchyk-2006",
+      "title": "Кисликов В. Ф., Лущик В. В. Будова й експлуатація автомобілів",
+      "edition": "6-те вид. Київ, Либідь, 2006. 400 с.",
+      "medium": "Український підручник",
+      "location": "https://www.svpu-profi.lg.ua/pdf/library/Budova%20jj%20ekspluataciya%20avtomobiliv.pdf",
+      "variant": "Загальна будова автомобілів",
+      "coverage": "Робочі цикли ДВЗ, газорозподіл, принцип іскрового запалювання"
+    },
+    {
+      "number": 4,
+      "id": "gaz-repair-1969",
+      "title": "Борисов В. І., Генералов І. А., Гнєтнєв В. В., Гор А. І., Гуткін С. Г. та ін. Автомобили ГАЗ-53А и ГАЗ-66",
+      "edition": "Москва, Транспорт, 1969. 368 с.",
+      "medium": "Посібник з технічного обслуговування та ремонту",
+      "location": "https://djvu.online/file/SNEMLzOrcY9kz",
+      "variant": "Вказівки для ГАЗ-53А у спільному виданні",
+      "coverage": "Фази газорозподілу, зняття коробки, огляд і балансування карданної передачі, передня вісь, маточини"
+    },
+    {
+      "number": 5,
+      "id": "gaz-atlas-1979",
+      "title": "Горьківський автомобільний завод. Атлас конструкций автомобилей ГАЗ-53А, ГАЗ-66, ГАЗ-52-04. Часть I. Шасси",
+      "edition": "За ред. О. Д. Просвірніна. 2-ге вид. Москва, Транспорт, 1979. Два томи, с. 1–231 і 232–495.",
+      "medium": "Заводський атлас робочих креслень",
+      "location": "Автомобільна бібліотека, ГАЗ, томи Šasija 1–2",
+      "variant": "ГАЗ-53А, ГАЗ-66, ГАЗ-52-04",
+      "coverage": "Зчеплення, коробка, карданна передача, задній міст, підвіска та маточини. Локатори рахують фізичні аркуші PDF від першого.",
+      "url": "https://www.freecad.rs/sites/default/files/PDF%20katalozi%20za%20izazove/Katalog%20delova%20i%20sklopova%20kamiona%20GAZ-53A%2C%20GAZ-66%20i%20GAZ-52%20Deo%201%20%C5%A0asija.pdf",
+      "localFiles": [
+        "Work/Literature/Transport/Automobiles/by brands/ГАЗ/Katalog delova i sklopova kamiona GAZ-53A, GAZ-66 i GAZ-52 Deo 1 Šasija.pdf",
+        "Work/Literature/Transport/Automobiles/by brands/ГАЗ/Katalog delova i sklopova kamiona GAZ-53A, GAZ-66 i GAZ-52 Deo 2 Šasija.pdf"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "borovskykh-1991",
+      "title": "Боровських Ю. І., Буральов Ю. В., Морозов К. А. Будова автомобілів",
+      "edition": "Пер. В. В. Клінченка. Київ, Вища школа, 1991. 303 с.",
+      "medium": "Український навчальний посібник",
+      "location": "https://pdf.lib.vntu.edu.ua/books/2016/Borovskih_1991_303.pdf",
+      "variant": "Загальна будова і приклади, зокрема ГАЗ-53А",
+      "coverage": "Робочі цикли, зчеплення, трансмісія та ходова частина. Для сходження у вправі взято діапазон з інструкції ГАЗ."
+    },
+    {
+      "number": 7,
+      "id": "automobile-modules",
+      "title": "Automobile. Розділи проєктування вузлів",
+      "edition": "AutoMethods, робочі матеріали курсу",
+      "medium": "Розділи навчальної книги AutoMethods",
+      "location": "My_books/Automobile/new/chapters/components",
+      "variant": "Загальні конструктивні принципи",
+      "coverage": "Послідовність розділів і шляхи навантаження у зчепленні, головній передачі, диференціалі та підвісці",
+      "localFiles": [
+        "Work/Literature/Transport/My_books/Automobile/new/chapters/components/README.md"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "shcherbyna-2014",
+      "title": "Щербина А. В. Основи діагностики і ремонту автомобілів. Методичні вказівки до виконання лабораторних робіт. Частина I",
+      "edition": "Запоріжжя, ЗНТУ, 2014. 70 с.",
+      "medium": "Українська університетська лабораторна методика",
+      "location": "Бібліотека ЖАТФК, «Основи технічної діагностики», лабораторні методички",
+      "variant": "Загальна методика для бензинових двигунів",
+      "coverage": "Лабораторна робота № 1, с. 6–18. Умови прокручування, компресометр, запис і тлумачення результатів.",
+      "localFiles": [
+        "Work/ZHATFK/Осн. тех. діагностики/Books/Методички лаб/shcherbina_a_v_metodichni_vkazivki_do_vikonannya_laboratorni.pdf"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "gaz-instruction-1980",
+      "title": "Автомобиль ГАЗ-53А и его модификации. Инструкция по эксплуатации",
+      "edition": "Москва, Воениздат, 1980. Передрук другого видання заводського посібника ГАЗ.",
+      "medium": "Історична інструкція з експлуатації",
+      "location": "https://djvu.online/file/SPtlI16NhNt0B",
+      "variant": "ГАЗ-53А і модифікації, застосовано базову модель",
+      "coverage": "Регулювальні дані, мащення, клапани, передня вісь, маточини й умови ТО.",
+      "parallelScan": "https://voentex.ru/storage/library-files/April2019/886a4e6a59babb5fea7f69f71623db3e.pdf"
+    },
+    {
+      "number": 10,
+      "id": "kubich-shcherbyna-2014",
+      "title": "Кубіч В. І., Щербина А. В. Експлуатація та обслуговування машин. Методичні вказівки до виконання лабораторних робіт",
+      "edition": "Запоріжжя, ЗНТУ, 2014. 74 с.",
+      "medium": "Українська університетська лабораторна методика",
+      "location": "https://eir.zp.edu.ua/server/api/core/bitstreams/dd9b6ad1-542e-41f2-bd96-a364bbb7d3b3/content",
+      "variant": "Загальна методика вимірювання кутів і діагностування ходової частини",
+      "coverage": "Лабораторна робота № 5, с. 49–55. Підготовка, компенсація биття і контроль кутів.",
+      "localFiles": [
+        "Work/ZHATFK/Осн. тех. діагностики/Books/Методички лаб/Kubich_Methodical_instructions.pdf"
+      ]
+    },
+    {
+      "id": "hse-hsg261",
+      "title": "Health and Safety Executive. Health and safety in motor vehicle repair and associated industries",
+      "edition": "HSG261. HSE Books, 2009, оновлене видання 2011.",
+      "medium": "Галузеві настанови з безпечної організації робіт",
+      "location": "https://www.hse.gov.uk/pubns/priced/hsg261.pdf",
+      "variant": "Загальне оснащення майстерень",
+      "coverage": "Підйом, опори, фіксація автомобіля та безпечний доступ до оглядової канави.",
+      "number": 11
+    },
+    {
+      "id": "osha-multi-piece-rim",
+      "title": "Occupational Safety and Health Administration. Servicing multi-piece and single piece rim wheels",
+      "edition": "29 CFR 1910.177.",
+      "medium": "Довідкове джерело з роботи з багатокомпонентними ободами",
+      "location": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.177",
+      "variant": "Загальна робота з ободами",
+      "coverage": "Окрема процедура, відповідне оснащення та підготовка для багатокомпонентного обода.",
+      "number": 12
+    }
+  ]
+}
